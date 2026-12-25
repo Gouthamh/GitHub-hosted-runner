@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #e8f1fb;
+  color: #17233c;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  place-items: center;
+}
+
+.card {
+  max-width: 36rem;
+  margin: 1.5rem;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1rem 3rem #142b4a1a;
+}
+
+.eyebrow {
+  color: #2459b2;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+}
+
+p {
+  line-height: 1.6;
+}
+
+button {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #2459b2;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #e29b1b;
+  outline-offset: 3px;
+}
+
+:root.dark {
+  color-scheme: dark;
+  background: #101a2d;
+  color: #edf3ff;
+}
+
+.dark .card {
+  background: #1d2c46;
+}
+
+.dark .eyebrow {
+  color: #9cbfff;
+}
