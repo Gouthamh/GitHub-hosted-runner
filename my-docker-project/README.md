@@ -21,6 +21,15 @@ pushes to `main` and manual runs on `main`, the deployment job loads the image
 over SSH and replaces the `docker-launchpad` container on EC2. Pull requests
 build and test but do not deploy. This workflow does not publish to a registry.
 
+Pull-request builds use a GitHub-hosted runner. Other builds use a Linux x64
+self-hosted runner labeled `ec2`; register it with Docker access before running
+the workflow. The deployment job still connects to EC2 over SSH.
+
+Routing pull requests to a GitHub-hosted runner is not a security boundary: a
+workflow modified by untrusted code could select the self-hosted runner. Use
+self-hosted runners only with trusted workflows and repository access, and avoid
+exposing a persistent privileged runner to untrusted pull requests.
+
 ### Prepare EC2
 
 1. Use an x86_64 Linux instance with a reachable public IP or DNS name. For
