@@ -1,9 +1,7 @@
-name: CI
+name: Build
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -18,12 +16,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build image
-        run: docker build -t docker-launchpad:test .
+        run: docker build -t "docker-launchpad:$GITHUB_SHA" .
       - name: Test website
         run: |
-          container_id=$(docker run -d -p 127.0.0.1:8080:80 docker-launchpad:test)
+          container_id=$(docker run -d -p 127.0.0.1:8080:80 "docker-launchpad:$GITHUB_SHA")
           trap 'status=$?; if [ "$status" -ne 0 ]; then docker logs "$container_id" >&2; fi; docker rm -f "$container_id" >/dev/null; exit "$status"' EXIT
           page=$(curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/)
           grep -Fq 'Welcome to Docker Launchpad' <<< "$page"
           curl --fail --silent --show-error http://127.0.0.1:8080/assets/css/styles.css > /dev/null
           curl --fail --silent --show-error http://127.0.0.1:8080/assets/js/main.js > /dev/null
+      - name: Save Docker image
+        run: docker save -o "$RUNNER_TEMP/docker-image.tar" "docker-launchpad:$GITHUB_SHA"
+      - name: Upload Docker image
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-image
+          path: ${{ runner.temp }}/docker-image.tar
+          if-no-files-found: error
+          retention-days: 1
