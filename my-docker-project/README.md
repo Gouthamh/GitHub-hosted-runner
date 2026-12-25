@@ -4,6 +4,8 @@ A small static website served by Nginx in a Docker container.
 
 ## Run locally
 
+
+
 From this directory, with Docker running:
 
 ```sh
@@ -20,7 +22,7 @@ the image, then transfers it as a GitHub Actions artifact to `deploy.yml`. On
 pushes to `main` and manual runs on `main`, the deployment job loads the image
 over SSH and replaces the `docker-launchpad` container on EC2. Pull requests
 build and test but do not deploy. This workflow does not publish to a registry.
-
+sudo usermod -aG docker ubuntu
 Pull-request builds use a GitHub-hosted runner. Other builds use a Linux x64
 self-hosted runner labeled `ec2`; register it with Docker access before running
 the workflow. The deployment job still connects to EC2 over SSH.
